@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TinySearch UI</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+      .search { display: flex; gap: 0.5rem; }
+      input[type=text] { flex: 1; padding: 0.6rem; font-size: 1rem; }
+      button { padding: 0.6rem 1rem; font-size: 1rem; }
+      .result { margin: 1rem 0; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; }
+      .title { font-weight: 600; }
+      .path { color: #666; font-size: 0.9rem; }
+      .snippet { margin-top: 0.4rem; color: #222; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>🔥 TinySearch</h1>
+    <div class="search">
+      <input id="q" type="text" placeholder="Try: \"production quality\" bm25" />
+      <button id="go">Search</button>
+    </div>
+    <div id="out"></div>
+    <script>
+      const out = document.getElementById('out');
+      const q = document.getElementById('q');
+      const go = document.getElementById('go');
+      async function search() {
+        const query = q.value.trim();
+        if (!query) return;
+        out.innerHTML = 'Searching...';
+        try {
+          const res = await fetch(`/search?q=${encodeURIComponent(query)}&k=10`);
+          const data = await res.json();
+          if (!Array.isArray(data) || data.length === 0) {
+            out.innerHTML = '<p>No results.</p>';
+            return;
+          }
+          out.innerHTML = data.map(r => `
+            <div class="result">
+              <div class="title">${escapeHtml(r.title || '(untitled)')} <span style="color:#888">[${r.score.toFixed(3)}]</span></div>
+              <div class="path">${escapeHtml(r.path)}</div>
+              <div class="snippet">${escapeHtml(r.snippet)}</div>
+            </div>
+          `).join('');
+        } catch (e) {
+          out.innerHTML = `<pre>${e}</pre>`;
+        }
+      }
+      function escapeHtml(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+      go.addEventListener('click', search);
+      q.addEventListener('keydown', (e)=>{ if(e.key==='Enter') search(); });
+    </script>
+  </body>
+  </html>
+

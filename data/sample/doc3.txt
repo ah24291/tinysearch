@@ -1,0 +1,5 @@
+How It Works
+
+TinySearch tokenizes text, counts term frequencies, and stores postings
+in a SQLite database. Queries use BM25 to rank documents and produce
+simple highlighted snippets.

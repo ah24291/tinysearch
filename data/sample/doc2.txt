@@ -1,0 +1,5 @@
+Design Goals
+
+Focus on clarity, correctness, and simplicity. Avoid unnecessary complexity.
+Expose a clean CLI and an optional FastAPI HTTP service.
+Document design choices and provide tests for core behavior.

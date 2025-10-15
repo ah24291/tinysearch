@@ -1,0 +1,5 @@
+Welcome to TinySearch
+
+TinySearch is a tiny, production-quality search engine project.
+It uses BM25 ranking and a SQLite-backed inverted index.
+Build the index from a folder of text files and search it via CLI or API.
